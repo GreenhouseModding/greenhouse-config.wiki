@@ -7,7 +7,7 @@ If you don't know anything about codecs, here are some resources to help explain
 - [Codecs | NeoForged docs](https://docs.neoforged.net/docs/datastorage/codecs/)
 
 ### Creating a Basic Config
-Greenhouse Config operates mainly on one class. GreenhouseConfigHolder, this is a class that contains information about your config, such as the inner class type, and the codecs for serializing your config.
+Greenhouse Config operates mainly on one class. GreenhouseConfigHolder, this is a class that contains information about your config, such as an inner class type, and the codecs for serializing your config.
 
 The below is a bare minimum Config Holder definition.
 ```java
