@@ -12,7 +12,6 @@ Greenhouse Config operates mainly on one class. GreenhouseConfigHolder, this is 
 The below is a bare minimum Config Holder definition.
 ```java
 public static final GreenhouseConfigHolder<ExampleConfig> CONFIG = new GreenhouseConfigHolder.Builder<ExampleConfig>(MOD_ID)
-    .schemaVersion(1)
     .common(ExampleConfig.CODEC, ExampleConfig.DEFAULT)
     .buildAndRegister();
 ```
@@ -58,9 +57,20 @@ Then, all you need to do is specify a different `server` and `client` field in y
 
 ```java
 public static final GreenhouseConfigHolder<SplitConfig> SPLIT = new GreenhouseConfigHolder.Builder<SplitConfig>(MOD_ID)
-    .schemaVersion(1)
     .server(SplitConfig.SERVER_CODEC, SplitConfig.DEFAULT)
     .client(SplitConfig.CLIENT_CODEC, SplitConfig.DEFAULT)
     .networkSerializable(SplitConfig::streamCodec)
+    .buildAndRegister();
+```
+
+## Updating Your Config Format
+If you update your config format, Greenhouse Config can convert the config to the updated format.
+
+To do this, you are able to specify a `schemaVersion` higher than 1, and then specify `backwardCompatCommon`, `backwardsCompatServer`, or `backwardsCompatClient` to add a codec for an old config version, which will then rewrite the config file and resolve into the updated object.
+```java
+public static final GreenhouseConfigHolder<ExampleConfig> CONFIG = new GreenhouseConfigHolder.Builder<ExampleConfig>(MOD_ID)
+    .schemaVersion(2)
+    .common(ExampleConfig.CODEC, ExampleConfig.DEFAULT)
+    .backwardsCompatCommon(1, ExampleConfig.CompatCodecs.V1)
     .buildAndRegister();
 ```
