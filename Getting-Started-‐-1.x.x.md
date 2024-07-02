@@ -11,7 +11,7 @@ Greenhouse Config operates mainly on one class. GreenhouseConfigHolder, this is 
 
 The below is a bare minimum Config Holder definition.
 ```java
-public static final GreenhouseConfigHolder<ExampleConfig> CLIENT = new GreenhouseConfigHolder.Builder<ExampleConfig>(MOD_ID + "/client")
+public static final GreenhouseConfigHolder<ExampleConfig> CONFIG = new GreenhouseConfigHolder.Builder<ExampleConfig>(MOD_ID)
     .schemaVersion(1)
     .common(ExampleConfig.CODEC, ExampleConfig.DEFAULT)
     .buildAndRegister();
