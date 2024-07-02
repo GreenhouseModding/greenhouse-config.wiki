@@ -21,7 +21,7 @@ You can then get the actual config itself after it has initialized by using `Gre
 
 ### Different Configs for Client/Server
 Greenhouse Config has the client and server configs in the same class, so you'll need to make two codecs if you want a split config.
-My personal recommendation would be to make the client values their own class, and use a MapCodec instead of a Codec for its values. This is so you aren't using up some of the limit of 16 fields in your RecordCodecBuilder, as well as it being in my opinion cleaner.
+My personal recommendation would be to make the client values their own class and to store it in the config class. Use a MapCodec instead of a Codec for its values so you can easily bring it into your client config codec. This is so you aren't using up some of the limit of 16 fields in your RecordCodecBuilder, as well as it being in my opinion cleaner.
 
 The client will inherit all of the server config's values this way, this is because integrated servers, which use the client config side, need to have the server values to run properly.
 
