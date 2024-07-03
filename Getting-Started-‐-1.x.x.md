@@ -64,7 +64,7 @@ public static final GreenhouseConfigHolder<SplitConfig> SPLIT = new GreenhouseCo
 ```
 
 ## Updating Your Config Format
-If you update your config format, Greenhouse Config can convert the config to the updated format.
+If you update your config format, Greenhouse Config can convert any old configs to the updated format.
 
 To do this, you are able to specify a `schemaVersion` higher than 1, and then specify `backwardCompatCommon`, `backwardsCompatServer`, or `backwardsCompatClient` to add a codec for an old config version, which will then rewrite the config file and resolve into the updated object.
 ```java
