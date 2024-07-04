@@ -7,7 +7,7 @@ If you don't know anything about codecs, here are some resources to help explain
 - [Codecs | NeoForged docs](https://docs.neoforged.net/docs/datastorage/codecs/)
 
 ### Creating a Basic Config
-Greenhouse Config operates mainly on one class. GreenhouseConfigHolder, this is a class that contains information about your config, such as an inner class type, and the codecs for serializing your config.
+Greenhouse Config operates mainly on one class. GreenhouseConfigHolder, this is a class that contains information about your config.
 
 The below is a bare minimum Config Holder definition.
 ```java
@@ -16,17 +16,12 @@ public static final GreenhouseConfigHolder<ExampleConfig> CONFIG = new Greenhous
     .buildAndRegister();
 ```
 
-You can then get the actual config itself after it has initialized by using `GreenhouseConfigHolder#get`.
+You can then get the config itself by using `GreenhouseConfigHolder#get`.
 
 ### Different Configs for Client/Server
 Greenhouse Config has the client and server configs in the same class, so you'll need to make two codecs if you want a split config.
-My personal recommendation would be to make the client values their own class and to store it in the config class. Use a MapCodec instead of a Codec for its values so you can easily bring it into your client config codec. 
 
-The above suggestions are mainly so you aren't using up more of the limit of 16 fields in your RecordCodecBuilder, as well as it being in my opinion cleaner.
-
-The client will inherit all of the server config's values this way, this is because integrated servers, which use the client config side, need to have the server values to run properly.
-
-An example of how I'd format a split config can be read below.
+An example of a split config record can be read below.
 ```java
 public record SplitConfig(TextColor color, ClientConfigValues clientValues) {
     public static final SplitConfig DEFAULT = new SplitConfig(TextColor.parseColor("#0095a8").getOrThrow(), ClientConfigValues.DEFAULT);
